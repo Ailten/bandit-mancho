@@ -1,0 +1,137 @@
+
+#screen,
+#bar,
+#money
+{
+    background-color: rgb(240, 240, 240);
+    position: relative;
+    border-radius: 12px;
+}
+
+#screen{
+    width: fit-content;
+    aspect-ratio: 1;
+    display: inline-block;
+    overflow: hidden;
+}
+
+.wheel-container{
+    display: inline-block;
+    overflow-y: hidden;
+    background-image: linear-gradient(to right, rgba(255,0,0,0), rgba(255, 204, 108, 0.66), rgba(255,0,0,0));
+}
+
+.char{
+    width: 100px;
+    height: 100px;
+    font-size: 80px;
+    text-align: center;
+}
+
+#money{
+    padding: 12px;
+    text-align: center;
+    width: calc(300px + 140px + 4.45px - 24px);
+}
+
+.money{
+    font-weight: bold;
+}
+
+
+/* --- bar --- */
+
+#bar{
+    width: 140px;
+    height: 300px;
+
+    position: relative;
+    display: inline-block;
+}
+
+.ball{
+    width: 70px;
+    aspect-ratio: 1;
+    border-radius: 50px;
+    background-color: rgb(109, 40, 13);
+    position: absolute;
+    top: 35px;
+    left: 35px;
+    background-image: radial-gradient(closest-side at 30% 30%, rgba(255, 255, 255, 0.349), rgba(0, 0, 0, 0));
+    z-index: 200;
+}
+
+.bar{
+    width: 10px;
+    height: calc(300px - 140px);
+    background-color: grey;
+    position: absolute;
+    top: 70px;
+    left: calc(140px * 0.5 - 5px);
+    border-radius: 5px;
+    z-index: 100;
+}
+
+/* --- anime --- */
+
+.ball.ball-anime{
+    animation-name: ball-anime;
+    animation-duration: 1s;
+}
+@keyframes ball-anime {
+    0% {}
+    50% {
+        top: calc(300px - 70px - 35px - (35px * 0.5));
+        width: calc(70px * 1.5);
+        left: calc(35px * 0.5);
+    }
+    100% {}
+}
+
+.bar.bar-anime{
+    animation-name: bar-anime;
+    animation-duration: 1s;
+}
+@keyframes bar-anime {
+    0% {}
+    50% {
+        height: 0px;
+        top: calc(300px - 70px);
+    }
+    100% {}
+}
+
+.wheel.wheel-spin {
+    animation: wheel-spin;
+    animation-duration: 0.6s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+@keyframes wheel-spin {
+    0% {
+        transform: translateY(calc((-100%) * (20/23))); 
+    }
+    100% {}
+}
+
+.char.char-high-light {
+    animation-name: char-high-light;
+    animation-duration: 0.4s;
+}
+@keyframes char-high-light {
+    0% {}
+    50% {
+        transform: scale(1.4);
+    }
+    100% {}
+}
+
+/* --- font --- */
+
+@font-face {
+    font-family: Arimo;
+    src: url(Arimo.ttf);
+}
+* {
+    font-family: Arimo;
+}
